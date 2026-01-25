@@ -154,13 +154,17 @@ exports.handler = async (event, context) => {
 
     // Email options
     const mailOptions = {
-      from: `"MEB Website" <${process.env.GMAIL_USER}>`,
+      from: `"${name} via MEB Website" <${process.env.GMAIL_USER}>`,
       to: 'mebrmp2022@gmail.com',
       replyTo: email,
-      subject: `🎬 New MEB Contact: ${inquiry_subject}`,
+      subject: `🎬 New MEB Contact: ${inquiry_subject} - ${name}`,
       html: htmlEmail,
       text: `New Contact Form Submission\n\nName: ${name}\nEmail: ${email}\nPhone: ${phone || 'Not provided'}\nSubject: ${inquiry_subject}\nMessage: ${message}`
     };
+
+    console.log('Sending to:', mailOptions.to);
+    console.log('From:', `${name} via MEB Website`);
+    console.log('Subject:', mailOptions.subject);
 
     console.log('Sending email...');
     const info = await transporter.sendMail(mailOptions);
