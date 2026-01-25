@@ -337,25 +337,33 @@ const { hero, info, faq } = contactData;
   
   .form-message {
     margin-top: 1.5rem;
-    padding: 1rem;
+    padding: 1.2rem;
     border-radius: 10px;
     text-align: center;
     font-weight: 600;
+    font-size: 1rem;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
     display: none;
+  }
+  
+  .form-message.show {
+    opacity: 1;
+    transform: translateY(0);
+    display: block;
   }
   
   .form-message.success {
     background: #d4edda;
     color: #155724;
-    border: 1px solid #c3e6cb;
-    display: block;
+    border: 2px solid #c3e6cb;
   }
   
   .form-message.error {
     background: #f8d7da;
     color: #721c24;
-    border: 1px solid #f5c6cb;
-    display: block;
+    border: 2px solid #f5c6cb;
   }
   
   .hidden {
@@ -415,12 +423,13 @@ const { hero, info, faq } = contactData;
     form.addEventListener('submit', async function(e) {
       e.preventDefault();
       
+      // Reset previous messages
+      formMessage.classList.remove('show', 'success', 'error');
+      
       // Disable submit button and show loading
       submitBtn.disabled = true;
       btnText.style.display = 'none';
       btnLoader.style.display = 'inline';
-      formMessage.style.display = 'none';
-      formMessage.className = 'form-message';
       
       // Get form data
       const formData = new FormData(form);
@@ -434,24 +443,36 @@ const { hero, info, faq } = contactData;
         
         const data = await response.json();
         
+        console.log('Web3Forms Response:', data); // Debug log
+        
         if (data.success) {
           // Show success message
-          formMessage.textContent = '✓ Thank you! Your message has been sent successfully. We\'ll get back to you soon.';
-          formMessage.className = 'form-message success';
+          formMessage.textContent = '✓ Success! Your message has been sent. We\'ll get back to you within 24 hours.';
+          formMessage.className = 'form-message success show';
           
-          // Reset form
-          form.reset();
+          // Reset form after a short delay
+          setTimeout(() => {
+            form.reset();
+          }, 500);
+          
+          // Hide success message after 8 seconds
+          setTimeout(() => {
+            formMessage.classList.remove('show');
+          }, 8000);
+          
         } else {
-          // Show error message
-          throw new Error(data.message || 'Something went wrong');
+          // Show error with details
+          console.error('Web3Forms Error:', data);
+          formMessage.textContent = `✗ Error: ${data.message || 'Failed to send message. Please try again.'}`;
+          formMessage.className = 'form-message error show';
         }
         
       } catch (error) {
-        console.error('Error:', error);
+        console.error('Network Error:', error);
         
         // Show error message
-        formMessage.textContent = '✗ Oops! Something went wrong. Please try again or email us directly at mebrmp2022@gmail.com';
-        formMessage.className = 'form-message error';
+        formMessage.textContent = '✗ Network error. Please check your connection or email us directly at mebrmp2022@gmail.com';
+        formMessage.className = 'form-message error show';
       } finally {
         // Re-enable submit button
         submitBtn.disabled = false;
@@ -459,5 +480,7 @@ const { hero, info, faq } = contactData;
         btnLoader.style.display = 'none';
       }
     });
+  } else {
+    console.error('Form elements not found!');
   }
 </script>
