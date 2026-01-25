@@ -154,16 +154,16 @@ exports.handler = async (event, context) => {
 
     // Email options
     const mailOptions = {
-      from: `"${name} via MEB Website" <${process.env.GMAIL_USER}>`,
-      to: 'mebrmp2022@gmail.com',
-      replyTo: email,
-      subject: `🎬 New MEB Contact: ${inquiry_subject} - ${name}`,
+      from: `"${name}" <noreply.mebwebsite@gmail.com>`, // Shows visitor's name as sender
+      to: 'mebrmp2022+website@gmail.com', // Uses Gmail alias trick
+      replyTo: email, // When you click reply, it goes to the visitor
+      subject: `🎬 New Contact: ${inquiry_subject}`,
       html: htmlEmail,
       text: `New Contact Form Submission\n\nName: ${name}\nEmail: ${email}\nPhone: ${phone || 'Not provided'}\nSubject: ${inquiry_subject}\nMessage: ${message}`
     };
 
     console.log('Sending to:', mailOptions.to);
-    console.log('From:', `${name} via MEB Website`);
+    console.log('Reply-To:', email);
     console.log('Subject:', mailOptions.subject);
 
     console.log('Sending email...');
