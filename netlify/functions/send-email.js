@@ -155,7 +155,7 @@ exports.handler = async (event, context) => {
     // Email options - USING GMAIL ALIAS TO FORCE INBOX DELIVERY
     const mailOptions = {
       from: `"${name}" <${process.env.GMAIL_USER}>`,
-      to: 'mebrmp2022+website@gmail.com', // Gmail alias - delivers to same inbox but treated as different
+      to: 'princerwigimba07@gmail.com', // Gmail alias - delivers to same inbox but treated as different
       replyTo: email, // Reply button will go to visitor's email
       subject: `🎬 New Contact: ${inquiry_subject}`,
       html: htmlEmail,
