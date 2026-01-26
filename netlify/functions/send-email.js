@@ -152,21 +152,22 @@ exports.handler = async (event, context) => {
       </html>
     `;
 
-    // Email options
+    // Email options - USING GMAIL ALIAS TO FORCE INBOX DELIVERY
     const mailOptions = {
-      from: `"${name} via MEB Website" <${process.env.GMAIL_USER}>`,
-      to: 'mebrmp2022@gmail.com',
-      replyTo: email,
-      subject: `🎬 New MEB Contact: ${inquiry_subject} - ${name}`,
+      from: `"${name}" <${process.env.GMAIL_USER}>`,
+      to: 'mebrmp2022+website@gmail.com', // Gmail alias - delivers to same inbox but treated as different
+      replyTo: email, // Reply button will go to visitor's email
+      subject: `🎬 New Contact: ${inquiry_subject}`,
       html: htmlEmail,
       text: `New Contact Form Submission\n\nName: ${name}\nEmail: ${email}\nPhone: ${phone || 'Not provided'}\nSubject: ${inquiry_subject}\nMessage: ${message}`
     };
 
-    console.log('Sending to:', mailOptions.to);
-    console.log('From:', `${name} via MEB Website`);
+    console.log('Sending email...');
+    console.log('From:', `${name}`);
+    console.log('To:', mailOptions.to);
+    console.log('Reply-To:', email);
     console.log('Subject:', mailOptions.subject);
 
-    console.log('Sending email...');
     const info = await transporter.sendMail(mailOptions);
     console.log('Email sent successfully:', info.messageId);
 
